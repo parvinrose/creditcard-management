@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logged Out | CreditPay</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5B2C98;   /* deep purple */
+            --secondary: #FF4F9A; /* hot pink */
+            --accent: #C084FC;    /* lavender */
+            --bg: #FAFAFF;         /* off-white */
+            --radius: 16px;
+            --transition: 0.35s cubic-bezier(.2,.9,.3,1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", sans-serif; }
+
+        body {
+            background: var(--bg);
+            color: #333;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logout-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            box-shadow: 0 12px 30px rgba(91,44,152,0.15);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .logout-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(91,44,152,0.2);
+        }
+
+        .logout-card h2 {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .logout-card p {
+            color: #51306f;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .logout-card a {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            transition: transform var(--transition), background var(--transition);
+        }
+
+        .logout-card a:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .logout-card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logout-card">
+        <h2>Logged Out Successfully</h2>
+        <p>You have been safely logged out of your CreditPay account.</p>
+        <a href="{% url 'login' %}">Login Again</a>
+    </div>
+</div>
+
+</body>
+</html>

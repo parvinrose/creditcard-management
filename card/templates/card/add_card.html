@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Add New Card - CreditPay</title>
+<link rel="stylesheet" href="{% static 'card/css/poppins.css' %}">
+
+<style>
+:root{
+  --primary:#5B2C98; --secondary:#FF4F9A; --accent:#C084FC; --bg:#FAFAFF;
+  --radius:16px; --shadow:0 10px 40px rgba(91,44,152,0.12); --transition:300ms;
+}
+body{ margin:0; font-family:"Poppins",sans-serif; background:var(--bg); color:#222; }
+header{ background:var(--primary); color:#fff; padding:18px 36px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:20;}
+header h2{ margin:0; font-size:22px; }
+header nav a{ color:#fff; margin-left:20px; text-decoration:none; font-weight:600; }
+.container{ max-width:720px; margin:48px auto; padding:32px; background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); }
+h1{ color:var(--primary); text-align:center; margin:0 0 18px; font-size:28px; }
+.form-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+.form-row{ margin-bottom:14px; }
+label{ display:block; font-weight:600; color:#444; margin-bottom:6px; }
+input, select{ width:100%; padding:12px 14px; border-radius:12px; border:1px solid #e6e6f2; font-size:15px; transition:var(--transition); }
+input:focus, select:focus{ outline:none; box-shadow:0 6px 24px rgba(88,36,140,0.08); border-color:var(--primary); }
+.full{ grid-column:1/-1; }
+.notice{ background:linear-gradient(90deg, rgba(192,132,252,0.06), rgba(255,79,154,0.03)); padding:12px 14px; border-radius:12px; margin-bottom:14px; color:#4b1f66; font-weight:600;}
+.btn{ display:block; width:100%; padding:14px; border-radius:12px; border:none; background:linear-gradient(90deg,var(--secondary),var(--accent)); color:#fff; font-weight:700; font-size:16px; cursor:pointer; margin-top:6px; transition:transform var(--transition); }
+.btn:hover{ transform:translateY(-3px); }
+.back{ display:block; text-align:center; margin-top:18px; color:var(--primary); font-weight:700; text-decoration:none; }
+@media (max-width:720px){ .form-grid{ grid-template-columns:1fr; } .container{ margin:20px; padding:20px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h2>💳 CreditPay</h2>
+  <nav>
+    <a href="{% url 'dashboard' %}">Home</a>
+    <a href="{% url 'card_list' %}">My Cards</a>
+    <a href="{% url 'logout' %}">Logout</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>Add New Card</h1>
+
+  {% if messages %}
+    <div style="margin-bottom:14px;">
+      {% for m in messages %}
+        <div class="notice">{{ m }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="POST" action="{% url 'card_add' %}">
+    {% csrf_token %}
+    <div class="form-grid">
+      <div class="form-row full">
+        <label>Card Number (PAN)</label>
+        <input name="card_number" type="text" maxlength="19" placeholder="XXXX XXXX XXXX 1234" required />
+      </div>
+
+      <div class="form-row">
+        <label>Card Holder</label>
+        <input name="card_holder" type="text" placeholder="Name on card" required />
+      </div>
+
+      <div class="form-row">
+        <label>Expiry Month</label>
+        <select name="expiry_month" required>
+          <option value="">Month</option>
+          <option value="01">01</option>
+          <option value="02">02</option>
+          <option value="03">03</option>
+          <option value="04">04</option>
+          <option value="05">05</option>
+          <option value="06">06</option>
+          <option value="07">07</option>
+          <option value="08">08</option>
+          <option value="09">09</option>
+          <option value="10">10</option>
+          <option value="11">11</option>
+          <option value="12">12</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Expiry Year</label>
+        <select name="expiry_year" required>
+          <option value="">Year</option>
+          <option value="2025">2025</option>
+          <option value="2026">2026</option>
+          <option value="2027">2027</option>
+          <option value="2028">2028</option>
+          <option value="2029">2029</option>
+          <option value="2030">2030</option>
+        </select>
+      </div>
+
+      <div class="form-row full">
+        <button type="submit" class="btn">Add Card Securely</button>
+      </div>
+    </div>
+  </form>
+
+  <a class="back" href="{% url 'card_list' %}">⬅ Back to My Cards</a>
+</div>
+
+</body>
+</html>

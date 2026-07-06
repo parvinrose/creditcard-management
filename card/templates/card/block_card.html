@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Block Card - CreditPay</title>
+
+<style>
+/* 🎨 Theme Colors */
+:root{
+  --pink:#f8b4d9;
+  --purple:#b794f4;
+  --grey:#f6f6f9;
+  --text:#2d2d2d;
+  --radius:16px;
+  --shadow:0 12px 30px rgba(183,148,244,0.25);
+}
+
+body{
+  margin:0;
+  font-family:Poppins, sans-serif;
+  background:var(--grey);
+  color:var(--text);
+}
+
+.page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card-box{
+  background:white;
+  padding:36px;
+  width:380px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  text-align:center;
+}
+
+.card-box h2{
+  color:var(--purple);
+  margin-bottom:14px;
+}
+
+.number{
+  font-size:22px;
+  letter-spacing:3px;
+  font-weight:600;
+  margin:12px 0;
+  color:#444;
+}
+
+.warning{
+  background:var(--pink);
+  padding:14px;
+  border-radius:12px;
+  font-size:14px;
+  margin-bottom:22px;
+  color:white;
+  font-weight:500;
+}
+
+form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.btn{
+  display:block;
+  padding:12px 18px;
+  border-radius:12px;
+  border:none;
+  text-decoration:none;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.btn.danger{
+  background:linear-gradient(135deg, #f472b6, #c084fc);
+  color:white;
+  transition:0.3s;
+}
+
+.btn.danger:hover{
+  opacity:0.9;
+}
+
+.btn.cancel{
+  background:#eee;
+  color:#444;
+  text-decoration:none;
+  text-align:center;
+}
+
+footer{
+  margin-top:40px;
+  font-size:12px;
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="card-box">
+        <h2>⚠️ Block Card</h2>
+
+        <p class="number">**** **** **** {{ card.last4 }}</p>
+
+        <p class="warning">
+            Are you sure you want to block this card?  
+            This action <strong>cannot be undone</strong>.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn danger">Yes, Block Card</button>
+            <a href="{% url 'dashboard' %}" class="btn cancel">Cancel</a>
+        </form>
+    </div>
+
+</div>
+
+<footer>
+    © 2025 CreditPay — Secure Credit Card Payment System
+</footer>
+
+</body>
+</html>

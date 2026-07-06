@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Credit Card System Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe4e6, #e6e0ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-container {
+            background-color: #f5f5f5;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 420px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #6b2cbf;
+        }
+
+        .error-summary {
+            background: #ffe4e6;
+            color: #b91c1c;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #6b2cbf;
+            box-shadow: 0 0 6px rgba(107,44,191,0.4);
+        }
+
+        .success-icon, .error-icon {
+            position: absolute;
+            right: 12px;
+            top: 38px;
+            font-size: 16px;
+            display: none;
+        }
+
+        .success-icon { color: #16a34a; }
+        .error-icon { color: #dc2626; }
+
+        .error-message {
+            font-size: 13px;
+            color: #dc2626;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .show-password {
+            margin-top: 6px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: #d8b4fe;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        button:hover:not(:disabled) {
+            background: #a855f7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+    <h2>Login</h2>
+
+    <!-- Django backend errors -->
+    {% if messages %}
+        <div class="error-summary">
+            {% for message in messages %}
+                {{ message }}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="post" id="loginForm" novalidate>
+        {% csrf_token %}
+
+        <!-- USERNAME -->
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" id="username" required minlength="3">
+            <span class="success-icon" id="userSuccess">✔</span>
+            <span class="error-icon" id="userErrorIcon">✖</span>
+            <div class="error-message" id="userError">
+                Username must be at least 3 characters
+            </div>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" id="password" required>
+            <span class="success-icon" id="passSuccess">✔</span>
+            <span class="error-icon" id="passErrorIcon">✖</span>
+            <div class="error-message" id="passError">
+                Minimum 8 chars, 1 uppercase, 1 number, 1 special character
+            </div>
+
+            <div class="show-password">
+                <input type="checkbox" id="showPassword">
+                <label for="showPassword">Show Password</label>
+            </div>
+        </div>
+
+        <button type="submit" id="loginBtn" disabled>Login</button>
+    </form>
+</div>
+
+<script>
+    const username = document.getElementById("username");
+    const password = document.getElementById("password");
+    const loginBtn = document.getElementById("loginBtn");
+
+    const userSuccess = document.getElementById("userSuccess");
+    const userErrorIcon = document.getElementById("userErrorIcon");
+    const userError = document.getElementById("userError");
+
+    const passSuccess = document.getElementById("passSuccess");
+    const passErrorIcon = document.getElementById("passErrorIcon");
+    const passError = document.getElementById("passError");
+
+    let userValid = false;
+    let passValid = false;
+
+    function validateUsername() {
+        if (username.value.trim().length >= 3) {
+            userValid = true;
+            userSuccess.style.display = "block";
+            userErrorIcon.style.display = "none";
+            userError.style.display = "none";
+        } else {
+            userValid = false;
+            userSuccess.style.display = "none";
+            userErrorIcon.style.display = "block";
+            userError.style.display = "block";
+        }
+        updateButton();
+    }
+
+    function validatePassword() {
+        const pattern = /^(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+        if (pattern.test(password.value)) {
+            passValid = true;
+            passSuccess.style.display = "block";
+            passErrorIcon.style.display = "none";
+            passError.style.display = "none";
+        } else {
+            passValid = false;
+            passSuccess.style.display = "none";
+            passErrorIcon.style.display = "block";
+            passError.style.display = "block";
+        }
+        updateButton();
+    }
+
+    function updateButton() {
+        loginBtn.disabled = !(userValid && passValid);
+    }
+
+    username.addEventListener("input", validateUsername);
+    password.addEventListener("input", validatePassword);
+
+    document.getElementById("showPassword").addEventListener("change", function () {
+        password.type = this.checked ? "text" : "password";
+    });
+</script>
+
+</body>
+</html>

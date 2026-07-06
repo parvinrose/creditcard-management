@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edit Profile</title>
+
+<style>
+:root{
+    --pink:#FADADD;
+    --purple:#E6D9FF;
+    --grey:#F4F4F6;
+    --deep:#6B4EFF;
+    --error:#E74C3C;
+    --success:#2ecc71;
+    --radius:16px;
+}
+
+*{
+    box-sizing:border-box;
+    font-family:Poppins, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,var(--pink),var(--purple));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.form-box{
+    background:var(--grey);
+    padding:35px;
+    width:420px;
+    border-radius:var(--radius);
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+h2{
+    text-align:center;
+    color:var(--deep);
+    margin-bottom:20px;
+}
+
+label{
+    font-weight:500;
+    font-size:14px;
+    display:block;
+    margin-top:14px;
+}
+
+input,textarea{
+    width:100%;
+    padding:12px;
+    margin-top:6px;
+    border-radius:var(--radius);
+    border:1.5px solid #ccc;
+    font-size:14px;
+}
+
+input:focus,textarea:focus{
+    border-color:var(--deep);
+    outline:none;
+    box-shadow:0 0 0 3px rgba(107,78,255,0.15);
+}
+
+input.readonly{
+    background:#eee;
+    cursor:not-allowed;
+}
+
+input.valid{
+    border-color:var(--success);
+}
+
+input.invalid{
+    border-color:var(--error);
+}
+
+.error{
+    color:var(--error);
+    font-size:12px;
+    margin-top:3px;
+}
+
+button{
+    margin-top:22px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:var(--radius);
+    background:var(--deep);
+    color:white;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover:not(:disabled){
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+button:disabled{
+    background:#ccc;
+    cursor:not-allowed;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+    <h2>✏️ Update Profile</h2>
+
+    <form method="post" id="profileForm">
+        {% csrf_token %}
+
+        <!-- Username -->
+        <label>Username</label>
+        <input type="text"
+               value="{{ request.user.username }}"
+               readonly
+               class="readonly">
+
+        <!-- Email -->
+        <label>Email</label>
+        <input type="email"
+               value="{{ request.user.email }}"
+               readonly
+               class="readonly">
+
+        <!-- Phone -->
+        <label>Phone Number</label>
+        <input type="text"
+               name="phone"
+               id="phone"
+               value="{{ profile.phone }}"
+               placeholder="10–15 digits"
+               required>
+        <div class="error" id="phoneErr"></div>
+
+        <!-- Address -->
+        <label>Address</label>
+        <textarea name="address"
+                  rows="3"
+                  placeholder="Enter your address">{{ profile.address }}</textarea>
+
+        <button type="submit" id="saveBtn" disabled>Save Changes</button>
+    </form>
+</div>
+
+<script>
+const phone = document.getElementById("phone");
+const phoneErr = document.getElementById("phoneErr");
+const btn = document.getElementById("saveBtn");
+
+function validatePhone(){
+    const value = phone.value.trim();
+    if(!/^[0-9]{10,15}$/.test(value)){
+        phone.classList.add("invalid");
+        phone.classList.remove("valid");
+        phoneErr.innerText = "Phone must be 10–15 digits";
+        btn.disabled = true;
+    }else{
+        phone.classList.add("valid");
+        phone.classList.remove("invalid");
+        phoneErr.innerText = "";
+        btn.disabled = false;
+    }
+}
+
+phone.addEventListener("input", validatePhone);
+
+// Initial validation
+if(phone.value){
+    validatePhone();
+}
+</script>
+
+</body>
+</html>

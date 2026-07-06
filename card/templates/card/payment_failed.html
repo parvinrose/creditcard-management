@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Failed</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #fde2e4, #e9d5ff);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 420px;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #fde2e4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 42px;
+            color: #dc2626;
+        }
+
+        h1 {
+            margin: 0;
+            color: #7f1d1d;
+            font-size: 26px;
+        }
+
+        p {
+            color: #374151;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        .reason {
+            margin: 20px 0;
+            padding: 14px;
+            background: #f3f4f6;
+            border-radius: 12px;
+            font-size: 15px;
+            color: #111827;
+        }
+
+        .btn {
+            display: block;
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 12px;
+            background: #7c3aed;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn.secondary {
+            background: #9ca3af;
+            margin-top: 12px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .footer {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="icon">✕</div>
+    <h1>Payment Failed</h1>
+    <p>Your transaction could not be completed.</p>
+
+    <div class="reason">
+        Possible reasons: Insufficient balance, network issue, or bank decline.
+    </div>
+
+    <a href="javascript:history.back()" class="btn">
+        Retry Payment
+    </a>
+
+    <a href="{% url 'dashboard' %}" class="btn secondary">
+        Go to Dashboard
+    </a>
+
+    <div class="footer">
+        Secure Credit Card Payment System
+    </div>
+</div>
+
+</body>
+</html>

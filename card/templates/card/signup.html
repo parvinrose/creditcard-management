@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up | CreditPay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --light-pink:#FADADD;
+    --light-purple:#E6D9FF;
+    --light-grey:#F4F4F6;
+    --deep-purple:#6B4EFF;
+    --green:#22C55E;
+    --red:#EF4444;
+    --radius:14px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, var(--light-pink), var(--light-purple));
+}
+
+.container{
+    background: var(--light-grey);
+    width:420px;
+    padding:40px;
+    border-radius: var(--radius);
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+h2{
+    text-align:center;
+    color:var(--deep-purple);
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:12px 14px;
+    border-radius:var(--radius);
+    border:1.5px solid #d1d5db;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+input:focus{
+    border-color:var(--deep-purple);
+    outline:none;
+}
+
+input.valid{ border-color: var(--green); }
+input.invalid{ border-color: var(--red); }
+
+.error-text{
+    font-size:12px;
+    color:var(--red);
+    margin-bottom:10px;
+}
+
+.show-password{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:13px;
+    margin-bottom:10px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:var(--radius);
+    background:linear-gradient(135deg, var(--light-pink), var(--light-purple));
+    font-weight:600;
+    cursor:pointer;
+}
+
+button:disabled{
+    background:#ccc;
+    cursor:not-allowed;
+}
+
+.message{
+    background:#ffe4e6;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:15px;
+    color:#991b1b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Create Account</h2>
+
+    {% if messages %}
+        {% for m in messages %}
+            <div class="message">{{ m }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" id="signupForm" novalidate>
+        {% csrf_token %}
+
+        <input type="text" id="username" name="username" placeholder="Username">
+        <div class="error-text" id="userErr"></div>
+
+        <input type="email" id="email" name="email" placeholder="Email">
+        <div class="error-text" id="emailErr"></div>
+
+        <input type="password" id="password" name="password" placeholder="Password">
+        <div class="show-password">
+            <input type="checkbox" id="showPass"> Show Password
+        </div>
+        <div class="error-text" id="passErr"></div>
+
+        <button type="submit" id="submitBtn" disabled>Sign Up</button>
+    </form>
+</div>
+
+<script>
+const username = document.getElementById("username");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const submitBtn = document.getElementById("submitBtn");
+
+const userErr = document.getElementById("userErr");
+const emailErr = document.getElementById("emailErr");
+const passErr = document.getElementById("passErr");
+
+const usernameRegex = /^[A-Za-z0-9_]{3,20}$/;
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+function validate(){
+    let ok = true;
+
+    if(!usernameRegex.test(username.value)){
+        userErr.innerText = "3–20 chars, letters/numbers/_";
+        ok = false;
+    } else userErr.innerText = "";
+
+    if(!emailRegex.test(email.value)){
+        emailErr.innerText = "Invalid email";
+        ok = false;
+    } else emailErr.innerText = "";
+
+    if(!passRegex.test(password.value)){
+        passErr.innerText = "8 chars, uppercase, lowercase, number & symbol";
+        ok = false;
+    } else passErr.innerText = "";
+
+    submitBtn.disabled = !ok;
+}
+
+username.addEventListener("input", validate);
+email.addEventListener("input", validate);
+password.addEventListener("input", validate);
+
+document.getElementById("showPass").addEventListener("change", ()=>{
+    password.type = showPass.checked ? "text" : "password";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Profile</title>
+<style>
+:root{
+    --pink:#FADADD;
+    --purple:#E6D9FF;
+    --grey:#F4F4F6;
+    --deep:#6B4EFF;
+    --radius:16px;
+}
+body{
+    font-family:Poppins, sans-serif;
+    background:linear-gradient(135deg,var(--pink),var(--purple));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.card{
+    background:var(--grey);
+    padding:35px;
+    width:420px;
+    border-radius:var(--radius);
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+h2{
+    text-align:center;
+    color:var(--deep);
+}
+.info{
+    margin-top:20px;
+    font-size:15px;
+}
+.info p{
+    margin:10px 0;
+}
+a{
+    display:block;
+    margin-top:20px;
+    text-align:center;
+    background:var(--deep);
+    color:white;
+    padding:12px;
+    border-radius:var(--radius);
+    text-decoration:none;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>👤 My Profile</h2>
+    <div class="info">
+        <p><b>Username:</b> {{ request.user.username }}</p>
+        <p><b>Email:</b> {{ request.user.email }}</p>
+        <p><b>Phone:</b> {{ profile.phone }}</p>
+        <p><b>Address:</b> {{ profile.address }}</p>
+    </div>
+    <a href="{% url 'profile_edit' %}">Edit Profile</a>
+</div>
+
+</body>
+</html>

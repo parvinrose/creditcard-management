@@ -1,0 +1,459 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CreditPay | Smart Credit Card Platform</title>
+
+<style>
+:root{
+    --primary:#5B2C98;
+    --secondary:#FF4F9A;
+    --accent:#C084FC;
+    --bg:#F6F4FA;
+    --dark:#2D1B4E;
+    --shadow:0 12px 30px rgba(91,44,152,.15);
+    --radius:18px;
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:'Poppins',Arial,sans-serif;
+    background:var(--bg);
+    color:#333;
+    scroll-behavior:smooth;
+}
+
+/* ---------------- HEADER ---------------- */
+header{
+    background:var(--primary);
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+header h2{
+    color:white;
+    margin:0;
+}
+
+nav{
+    display:flex;
+    gap:22px;
+    align-items:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:15px;
+    font-weight:500;
+}
+
+nav a:hover{color:var(--secondary)}
+
+
+.dropdown{
+    position:relative;
+}
+
+.nav-btn{
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:500;
+}
+
+.dropdown-menu{
+    position:absolute;
+    top:36px;
+    left:0;
+    background:white;
+    min-width:220px;
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    display:none;
+    overflow:hidden;
+    z-index:200;
+}
+
+.dropdown-menu a{
+    display:block;
+    padding:12px 18px;
+    color:#333;
+    font-size:14px;
+    text-decoration:none;
+}
+
+.dropdown-menu a:hover{
+    background:var(--bg);
+    color:var(--primary);
+}
+
+.dropdown:hover .dropdown-menu{
+    display:block;
+}
+
+
+.btn-logout{
+    background:var(--secondary);
+    padding:8px 14px;
+    border-radius:8px;
+}
+
+/* ---------------- HERO ---------------- */
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:90px 40px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+    overflow:hidden;
+}
+
+.hero-text{
+    max-width:50%;
+    animation:slideLeft 1s ease;
+}
+
+@keyframes slideLeft{
+    from{opacity:0;transform:translateX(-40px)}
+    to{opacity:1;transform:none}
+}
+
+.hero-text h1{
+    font-size:46px;
+    margin-bottom:20px;
+}
+
+.hero-text p{
+    font-size:18px;
+    opacity:.95;
+}
+
+.hero-text button{
+    margin-top:25px;
+    padding:14px 30px;
+    border:none;
+    border-radius:14px;
+    background:white;
+    color:var(--primary);
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.hero-text button:hover{
+    background:var(--accent);
+    color:white;
+}
+
+/* ---------------- CREDIT CARD ---------------- */
+.credit-card{
+    width:380px;
+    height:220px;
+    background:linear-gradient(135deg,var(--dark),var(--accent));
+    border-radius:22px;
+    padding:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-18px)}
+    100%{transform:translateY(0)}
+}
+
+.chip{
+    width:60px;
+    height:45px;
+    background:gold;
+    border-radius:8px;
+}
+
+.card-number{
+    margin-top:30px;
+    font-size:22px;
+    letter-spacing:3px;
+}
+
+.card-footer{
+    margin-top:40px;
+    display:flex;
+    justify-content:space-between;
+}
+
+/* ---------------- STATS ---------------- */
+.stats{
+    padding:70px 40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.stat-box{
+    background:white;
+    padding:30px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    text-align:center;
+    transition:.3s;
+}
+
+.stat-box:hover{
+    transform:translateY(-10px);
+}
+
+.stat-box h2{
+    color:var(--primary);
+    font-size:34px;
+}
+
+/* ---------------- FEATURES ---------------- */
+.features{
+    background:#EFEAFF;
+    padding:80px 40px;
+}
+
+.features h2{
+    text-align:center;
+    font-size:34px;
+    color:var(--primary);
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+    margin-top:50px;
+}
+
+.feature{
+    background:white;
+    padding:35px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    text-align:center;
+    transition:.4s;
+}
+
+.feature:hover{
+    transform:scale(1.06);
+}
+
+.feature h3{
+    color:var(--secondary);
+}
+
+/* ---------------- PROCESS ---------------- */
+.process{
+    padding:80px 40px;
+}
+
+.process h2{
+    text-align:center;
+    color:var(--primary);
+}
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:30px;
+    margin-top:50px;
+}
+
+.step{
+    background:white;
+    padding:30px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    position:relative;
+}
+
+.step span{
+    position:absolute;
+    top:-18px;
+    left:20px;
+    background:var(--secondary);
+    color:white;
+    padding:8px 14px;
+    border-radius:50%;
+}
+
+/* ---------------- CTA ---------------- */
+.cta{
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    color:white;
+    padding:80px 40px;
+    text-align:center;
+}
+
+.cta h2{
+    font-size:38px;
+}
+
+.cta button{
+    margin-top:25px;
+    padding:15px 34px;
+    border:none;
+    border-radius:16px;
+    background:white;
+    color:var(--primary);
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer{
+    background:var(--dark);
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media(max-width:900px){
+    .hero{flex-direction:column;gap:50px}
+    .hero-text{max-width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>💳 CreditPay</h2>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+
+        <!-- CARDS -->
+        <div class="dropdown">
+            <span class="nav-btn">Cards ▾</span>
+            <div class="dropdown-menu">
+                <a href="{% url 'card_list' %}">All Cards</a>
+                <a href="{% url 'card_add' %}">Add Card</a>
+                {% for card in cards %}
+    <a href="{% url 'card_delete' card.id %}">Delete Card</a>
+{% endfor %}
+            </div>
+        </div>
+
+        <!-- TRANSACTIONS -->
+        <div class="dropdown">
+            <span class="nav-btn">Transactions ▾</span>
+            <div class="dropdown-menu">
+                <a href="{% url 'transactions' %}">All Transactions</a>
+                {% for card in cards %}
+    <a href="{% url 'transaction_create' card.id %}">
+        Add Transaction
+    </a>
+{% endfor %}
+            </div>
+        </div>
+
+        <!-- PAYMENTS -->
+        <div class="dropdown">
+            <span class="nav-btn">Payments ▾</span>
+            <div class="dropdown-menu">
+                <a href="{% url 'payment_success' %}">Payment Success</a>
+                <a href="{% url 'payment_failed' %}">Payment Failed</a>
+            </div>
+        </div>
+
+        <!-- ANALYTICS -->
+        <div class="dropdown">
+            <span class="nav-btn">Analytics ▾</span>
+            <div class="dropdown-menu">
+                <a href="{% url 'analytics' %}">Spending Analytics</a>
+            </div>
+        </div>
+
+        <!-- ACCOUNT -->
+        <div class="dropdown">
+            <span class="nav-btn">Account ▾</span>
+            <div class="dropdown-menu">
+                <a href="{% url 'profile' %}">My Profile</a>
+                <a href="{% url 'profile_edit' %}">Edit Profile</a>
+                <a href="{% url 'notifications' %}">Notifications</a>
+            </div>
+        </div>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'logout' %}" class="btn-logout">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Signup</a>
+        {% endif %}
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>One Platform.<br>All Your Credit Cards.</h1>
+        <p>Track spending, pay bills, detect fraud and gain smart insights in real time.</p>
+        <a href="{% url 'dashboard' %}"><button>Explore Dashboard</button></a>
+    </div>
+
+    <div class="credit-card">
+        <div class="chip"></div>
+        <div class="card-number">**** **** **** 5678</div>
+        <div class="card-footer">
+            <div>HOLDER<br>Parvin</div>
+            <div>VALID<br>09/28</div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+    <div class="stat-box"><h2>120K+</h2><p>Transactions</p></div>
+    <div class="stat-box"><h2>98%</h2><p>Success Rate</p></div>
+    <div class="stat-box"><h2>24/7</h2><p>Fraud Monitoring</p></div>
+    <div class="stat-box"><h2>₹10Cr+</h2><p>Payments Processed</p></div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <h2>Powerful Features</h2>
+    <div class="feature-grid">
+        <div class="feature"><h3>🔐 Secure Payments</h3><p>Bank-level encryption & tokenization.</p></div>
+        <div class="feature"><h3>📊 Smart Analytics</h3><p>Category-wise & monthly insights.</p></div>
+        <div class="feature"><h3>🚨 Fraud Detection</h3><p>Real-time suspicious activity alerts.</p></div>
+        <div class="feature"><h3>💳 Multi-Card Wallet</h3><p>Manage all cards in one place.</p></div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+    <h2>How It Works</h2>
+    <div class="steps">
+        <div class="step"><span>1</span><h3>Add Card</h3><p>Securely link your credit card.</p></div>
+        <div class="step"><span>2</span><h3>Track Spending</h3><p>Monitor transactions instantly.</p></div>
+        <div class="step"><span>3</span><h3>Pay Bills</h3><p>Fast & secure payments.</p></div>
+        <div class="step"><span>4</span><h3>Analyze</h3><p>Gain smart insights.</p></div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Start Smarter Credit Management Today</h2>
+    <a href="{% url 'register' %}"><button>Create Free Account</button></a>
+</section>
+
+<footer>
+    © 2025 CreditPay — Enterprise Credit Card Payment System
+</footer>
+
+</body>
+</html>

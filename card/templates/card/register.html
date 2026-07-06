@@ -1,0 +1,233 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register - CreditPay</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+    --light-pink:#FADADD;
+    --light-purple:#E6D9FF;
+    --light-grey:#F4F4F6;
+    --deep-purple:#6B4EFF;
+    --green:#4CAF50;
+    --red:#E74C3C;
+    --radius:14px;
+    --transition:0.3s;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins", sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, var(--light-pink), var(--light-purple));
+}
+
+.register-container{
+    background: var(--light-grey);
+    padding:40px 30px;
+    border-radius: var(--radius);
+    width:400px;
+    max-width:90%;
+    box-shadow:0 10px 30px rgba(107,78,255,0.15);
+    position:relative;
+}
+
+.register-container h2{
+    text-align:center;
+    color: var(--deep-purple);
+    margin-bottom:20px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input[type="text"], input[type="email"], input[type="password"]{
+    padding:12px 14px;
+    border-radius: var(--radius);
+    border:1.5px solid #d6d6e0;
+    font-size:14px;
+    transition: border var(--transition), box-shadow var(--transition);
+}
+
+input:focus{
+    border-color: var(--deep-purple);
+    box-shadow: 0 0 0 3px rgba(107,78,255,0.15);
+    outline:none;
+}
+
+input.valid{
+    border-color: var(--green);
+}
+
+input.invalid{
+    border-color: var(--red);
+}
+
+.error-text{
+    font-size:12px;
+    color: var(--red);
+    margin-top:3px;
+}
+
+button{
+    padding:14px 0;
+    border:none;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--light-pink), var(--light-purple));
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform: translateY(-2px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+button:disabled{
+    background:#ccc;
+    cursor:not-allowed;
+}
+
+.login-link{
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+}
+
+.login-link a{
+    color: var(--deep-purple);
+    text-decoration:none;
+    font-weight:500;
+}
+
+.login-link a:hover{
+    color: var(--green);
+}
+
+/* Responsive */
+@media(max-width:480px){
+    .register-container{
+        padding:30px 20px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="register-container">
+    <h2>Create Account</h2>
+    <form method="POST" novalidate id="registerForm">
+        {% csrf_token %}
+        <input type="text" id="username" name="username" placeholder="Username" required>
+        <div class="error-text" id="userErr"></div>
+
+        <input type="email" id="email" name="email" placeholder="Email Address" required>
+        <div class="error-text" id="emailErr"></div>
+
+        <input type="password" id="password" name="password" placeholder="Password" required>
+        <div class="error-text" id="passErr"></div>
+
+        <button type="submit" id="submitBtn" disabled>Register</button>
+    </form>
+    <div class="login-link">
+        Already have an account? <a href="{% url 'login' %}">Login</a>
+    </div>
+</div>
+
+<script>
+// Validation Regex
+const usernameField = document.getElementById("username");
+const emailField = document.getElementById("email");
+const passField = document.getElementById("password");
+const submitBtn = document.getElementById("submitBtn");
+
+const usernameRegex = /^[A-Za-z0-9_]{3,20}$/;
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+const userErr = document.getElementById("userErr");
+const emailErr = document.getElementById("emailErr");
+const passErr = document.getElementById("passErr");
+
+// Debounce function
+function debounce(fn, delay){
+    let timer;
+    return (...args)=>{
+        clearTimeout(timer);
+        timer = setTimeout(()=>fn.apply(this,args), delay);
+    }
+}
+
+// Username validation
+const validateUsername = debounce(()=>{
+    if(!usernameRegex.test(usernameField.value.trim())){
+        usernameField.classList.add("invalid");
+        usernameField.classList.remove("valid");
+        userErr.innerText = "3-20 chars: letters, numbers, underscore only";
+    }else{
+        usernameField.classList.add("valid");
+        usernameField.classList.remove("invalid");
+        userErr.innerText = "";
+    }
+    toggleSubmit();
+},200);
+
+// Email validation
+const validateEmail = debounce(()=>{
+    if(!emailRegex.test(emailField.value.trim())){
+        emailField.classList.add("invalid");
+        emailField.classList.remove("valid");
+        emailErr.innerText = "Enter a valid email address";
+    }else{
+        emailField.classList.add("valid");
+        emailField.classList.remove("invalid");
+        emailErr.innerText = "";
+    }
+    toggleSubmit();
+},200);
+
+// Password validation
+const validatePass = debounce(()=>{
+    if(!passRegex.test(passField.value)){
+        passField.classList.add("invalid");
+        passField.classList.remove("valid");
+        passErr.innerText = "Min 8 chars, uppercase, lowercase, number & special char";
+    }else{
+        passField.classList.add("valid");
+        passField.classList.remove("invalid");
+        passErr.innerText = "";
+    }
+    toggleSubmit();
+},200);
+
+function toggleSubmit(){
+    if(usernameField.classList.contains("valid") &&
+       emailField.classList.contains("valid") &&
+       passField.classList.contains("valid")){
+           submitBtn.disabled = false;
+    }else{
+        submitBtn.disabled = true;
+    }
+}
+
+usernameField.addEventListener("input", validateUsername);
+emailField.addEventListener("input", validateEmail);
+passField.addEventListener("input", validatePass);
+
+</script>
+</body>
+</html>

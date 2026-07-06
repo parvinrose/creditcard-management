@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #fce4ec, #ede7f6);
+            padding: 20px;
+            text-align: center;
+            color: #4a148c;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+        }
+
+        .sub-header {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 18px;
+            color: #6a1b9a;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .notification-card {
+            background-color: #fff;
+            border-left: 6px solid #ba68c8;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+            transition: 0.3s ease;
+        }
+
+        .notification-card.unread {
+            background: #faf5ff;
+        }
+
+        .notification-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .title {
+            font-size: 20px;
+            color: #6a1b9a;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .message {
+            font-size: 16px;
+            color: #424242;
+            margin-bottom: 10px;
+        }
+
+        .time {
+            font-size: 14px;
+            color: #757575;
+        }
+
+        .actions {
+            margin-top: 8px;
+        }
+
+        .mark-read {
+            text-decoration: none;
+            font-size: 14px;
+            color: #8e24aa;
+            font-weight: bold;
+        }
+
+        .read-label {
+            font-size: 14px;
+            color: green;
+            font-weight: bold;
+        }
+
+        .empty-box {
+            background: #fce4ec;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 20px;
+            color: #ad1457;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    Notifications
+</div>
+
+<div class="sub-header">
+    🔔 Unread Notifications: {{ unread_count }}
+</div>
+
+<div class="container">
+
+    {% if notifications %}
+        {% for n in notifications %}
+        <div class="notification-card {% if not n.is_read %}unread{% endif %}">
+            <div class="title">{{ n.title }}</div>
+
+            <div class="message">
+                {{ n.body }}
+            </div>
+
+            <div class="time">
+                {{ n.created_at|date:"d M Y, h:i A" }}
+            </div>
+
+            <div class="actions">
+                {% if not n.is_read %}
+                    <a class="mark-read" href="{% url 'mark_notification' n.id %}">
+                        Mark as read
+                    </a>
+                {% else %}
+                    <span class="read-label">✅ Read</span>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-box">
+            No notifications found.
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

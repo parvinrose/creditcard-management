@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Cards - CreditPay</title>
+
+<style>
+body {
+    font-family: "Poppins", sans-serif;
+    background: #F5F3FF;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #5B2C98;
+    color: white;
+    padding: 16px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.container {
+    padding: 40px;
+}
+
+h2 {
+    color: #5B2C98;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card-box {
+    padding: 20px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #FF4F9A, #C084FC);
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.card-box:hover {
+    transform: translateY(-6px);
+}
+
+.card-number {
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+.card-info {
+    margin-top: 12px;
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2>CreditPay</h2>
+    <nav>
+        <a href="{% url 'dashboard' %}">Home</a>
+        <a href="{% url 'card_list' %}">Cards</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h2>Your Saved Cards</h2>
+
+    <div class="card-grid">
+
+        {% for card in cards %}
+        <div class="card-box">
+            <div class="card-number">**** **** **** {{ card.last4 }}</div>
+
+            <div class="card-info">
+                <strong>Name:</strong> {{ card.card_holder }}
+            </div>
+
+            <div class="card-info">
+                <strong>Expiry:</strong> {{ card.expiry_month }}/{{ card.expiry_year }}
+            </div>
+        </div>
+        {% empty %}
+        <p>No cards available.</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

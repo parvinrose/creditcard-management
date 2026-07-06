@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Transaction</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8cdda, #d1c4e9);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .box {
+            width: 450px;
+            margin: 80px auto;
+            background: #f0f0f5;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #6a1b9a;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+            color: #4a148c;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(to right, #ec407a, #ab47bc);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: white;
+            background-color: #6a1b9a;
+            padding: 10px 16px;
+            border-radius: 10px;
+        }
+
+        .back-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+<div class="box">
+
+    <h2>💳 Create Transaction</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- CARD -->
+        <label>Card</label>
+        <select name="card_id" required>
+            {% for card in cards %}
+                <option value="{{ card.id }}">
+                    **** **** **** {{ card.last4 }} ({{ card.brand }})
+                </option>
+            {% endfor %}
+        </select>
+
+        <!-- AMOUNT -->
+        <label>Amount (₹)</label>
+        <input type="number" name="amount" step="0.01" required>
+
+        <!-- CATEGORY (FIXED CHOICES) -->
+        <label>Category</label>
+        <select name="category" required>
+            <option value="">-- Select Category --</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Bills">Bills</option>
+            <option value="Entertainment">Entertainment</option>
+        </select>
+
+        <!-- DESCRIPTION -->
+        <label>Description</label>
+        <textarea name="description" rows="3" placeholder="Optional description"></textarea>
+
+        <button type="submit">Pay Now</button>
+    </form>
+
+    {% if success %}
+        <p class="success">{{ success }}</p>
+    {% endif %}
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <a href="{% url 'transactions' %}" class="back-btn">
+        ⬅ Back to Transactions
+    </a>
+
+</div>
+</body>
+</html>

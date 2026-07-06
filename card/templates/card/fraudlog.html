@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fraud Logs</title>
+    <style>
+        body {
+            background-color: #f6f6f6;
+            font-family: "Segoe UI", sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #6b21a8;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f3e8ff;
+            color: #4a044e;
+            padding: 14px;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            background: #ffe4ec;
+            border-bottom: 8px solid #f6f6f6;
+            font-size: 14px;
+        }
+
+        tr:hover td {
+            background: #fbd5e5;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-danger {
+            background: #fca5a5;
+            color: #7f1d1d;
+        }
+
+        .amount {
+            font-weight: bold;
+            color: #be123c;
+        }
+
+        .card-mask {
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .empty {
+            text-align: center;
+            color: #6b7280;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h1>🚨 Fraud Transaction Logs</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Transaction ID</th>
+                <th>Card</th>
+                <th>Amount</th>
+                <th>Rule Triggered</th>
+                <th>Detected At</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for log in logs %}
+            <tr>
+                <td>{{ log.transaction_id }}</td>
+                <td class="card-mask">
+                    {% if log.card %}
+                        **** **** **** {{ log.card.last4 }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td class="amount">₹ {{ log.amount }}</td>
+                <td>
+                    <span class="badge badge-danger">
+                        {{ log.rule_triggered }}
+                    </span>
+                </td>
+                <td>
+                    {{ log.detected_at|date:"d M Y, H:i" }}
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="5" class="empty">
+                    No fraud transactions found
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

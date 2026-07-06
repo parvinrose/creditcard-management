@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ request.COOKIES.theme|default:'light' }}">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Card - CreditPay</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="{% static 'card/css/poppins.css' %}">
+
+    <style>
+        :root{
+            --primary:#5B2C98;
+            --secondary:#FF4F9A;
+            --accent:#C084FC;
+            --bg:#FAFAFF;
+            --card-bg:white;
+            --text:#222;
+            --radius:16px;
+            --shadow:0 10px 30px rgba(91,44,152,0.12);
+        }
+        [data-theme="dark"]{
+            --bg:#0f0b12;
+            --text:#eee;
+            --card-bg:rgba(255,255,255,0.05);
+        }
+        body{
+            font-family:Poppins,sans-serif;
+            margin:0;
+            background:var(--bg);
+            color:var(--text);
+        }
+        header{
+            background:var(--primary);
+            color:white;
+            padding:18px 28px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        header .brand{ font-weight:700; font-size:22px; }
+        header nav a{
+            color:white;
+            margin-left:20px;
+            text-decoration:none;
+            font-weight:500;
+        }
+        .container{
+            max-width:600px;
+            margin:40px auto;
+            padding:0 20px;
+        }
+        .card{
+            background:var(--card-bg);
+            padding:30px;
+            border-radius:var(--radius);
+            box-shadow:var(--shadow);
+        }
+        .card h2{
+            color:var(--primary);
+            margin-bottom:20px;
+        }
+        .form-group{ margin-bottom:18px; }
+        .form-group label{
+            display:block;
+            margin-bottom:6px;
+            font-weight:500;
+        }
+        .form-group input{
+            width:100%;
+            padding:10px 12px;
+            border-radius:10px;
+            border:1px solid #ccc;
+            font-size:15px;
+        }
+        .btn{
+            background:linear-gradient(135deg,var(--secondary),var(--accent));
+            color:white;
+            padding:12px 20px;
+            border:none;
+            border-radius:12px;
+            cursor:pointer;
+            font-weight:600;
+            margin-top:10px;
+            width:100%;
+        }
+        footer{
+            margin:50px 0;
+            text-align:center;
+            color:#777;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">💳 CreditPay</div>
+    <nav>
+        <a href="{% url 'dashboard' %}">Home</a>
+        <a href="{% url 'card_list' %}">Cards</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Add New Card</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Bank Name</label>
+                <input type="text" name="bank_name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Card Holder</label>
+                <input type="text" name="card_holder" required>
+            </div>
+
+            <div class="form-group">
+                <label>Last 4 Digits</label>
+                <input type="text" name="last4" maxlength="4" required>
+            </div>
+
+            <div class="form-group">
+                <label>Expiry Month</label>
+                <input type="number" name="expiry_month" min="1" max="12" required>
+            </div>
+
+            <div class="form-group">
+                <label>Expiry Year</label>
+                <input type="number" name="expiry_year" min="2025" max="2050" required>
+            </div>
+
+            <div class="form-group">
+                <label>Credit Limit</label>
+                <input type="number" name="credit_limit" required>
+            </div>
+
+            <button class="btn">Add Card</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    © 2025 CreditPay — Secure Credit Card Payment System
+</footer>
+
+</body>
+</html>

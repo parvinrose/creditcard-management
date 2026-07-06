@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Card Usage Analytics Dashboard</title>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f3f0f7;
+        padding: 30px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #6a1b9a;
+        margin-bottom: 30px;
+    }
+
+    .dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+        gap: 25px;
+    }
+
+    .card {
+        background: #fff0f8;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 8px 18px rgba(0,0,0,.1);
+    }
+
+    .card h2 {
+        text-align: center;
+        color: #6a1b9a;
+        margin-bottom: 15px;
+    }
+
+    canvas {
+        background: #f7edf9;
+        border-radius: 12px;
+        padding: 10px;
+    }
+
+    .center-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 28px;
+        font-weight: bold;
+        color: #d81b60;
+    }
+
+    .donut-box {
+        position: relative;
+        height: 300px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>📊 Card Usage Analytics Dashboard</h1>
+
+<div class="dashboard">
+
+    <!-- LINE CHART -->
+    <div class="card">
+        <h2>📈 Monthly Spending</h2>
+        <canvas id="lineChart"></canvas>
+    </div>
+
+    <!-- BAR CHART -->
+    <div class="card">
+        <h2>📊 Category-wise Expense</h2>
+        <canvas id="barChart"></canvas>
+    </div>
+
+    <!-- PIE CHART -->
+    <div class="card">
+        <h2>🥧 Category-wise Expense</h2>
+        <canvas id="pieChart"></canvas>
+    </div>
+
+    <!-- DOUGHNUT CHART -->
+    <div class="card">
+        <h2>💳 Credit Utilization</h2>
+        <div class="donut-box">
+            <canvas id="doughnutChart"></canvas>
+            <div class="center-text">5.04%</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+/* -------------------------------
+   MONTHLY SPENDING - LINE CHART
+-------------------------------- */
+new Chart(document.getElementById("lineChart"), {
+    type: "line",
+    data: {
+        labels: ["Jan", "Feb", "Mar", "Apr", "May"],
+        datasets: [{
+            label: "Monthly Spend (₹)",
+            data: [12000, 15000, 10000, 18000, 14000],
+            borderColor: "#6a1b9a",
+            backgroundColor: "rgba(106,27,154,0.2)",
+            fill: true,
+            tension: 0.4
+        }]
+    }
+});
+
+/* --------------------------------
+   CATEGORY EXPENSE - BAR CHART
+-------------------------------- */
+new Chart(document.getElementById("barChart"), {
+    type: "bar",
+    data: {
+        labels: ["Shopping", "Food", "Travel", "Bills", "Entertainment"],
+        datasets: [{
+            data: [9000, 6000, 4500, 8000, 3000],
+            backgroundColor: [
+                "#f48fb1", "#ce93d8", "#ba68c8", "#ab47bc", "#8e24aa"
+            ]
+        }]
+    },
+    options: {
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+
+/* --------------------------------
+   CATEGORY EXPENSE - PIE CHART
+-------------------------------- */
+new Chart(document.getElementById("pieChart"), {
+    type: "pie",
+    data: {
+        labels: ["Shopping", "Food", "Travel", "Bills", "Entertainment"],
+        datasets: [{
+            data: [35, 25, 15, 15, 10],
+            backgroundColor: [
+                "#f06292", "#ba68c8", "#9575cd", "#7986cb", "#4db6ac"
+            ]
+        }]
+    }
+});
+
+/* --------------------------------
+   CREDIT UTILIZATION - DOUGHNUT
+-------------------------------- */
+new Chart(document.getElementById("doughnutChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["Used Credit", "Available Credit"],
+        datasets: [{
+            data: [5.04, 94.96],
+            backgroundColor: ["#d81b60", "#e1bee7"],
+            cutout: "70%"
+        }]
+    },
+    options: {
+        plugins: { legend: { position: "bottom" } }
+    }
+});
+</script>
+
+</body>
+</html>

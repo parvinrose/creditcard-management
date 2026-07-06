@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delete Card</title>
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #4f46e5, #9333ea);
+            margin: 0;
+            padding: 0;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 70px auto;
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            color: #222;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #1e1e1e;
+        }
+
+        .warning-box {
+            background: #ffe4e6;
+            border-left: 6px solid #e11d48;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            color: #7f1d1d;
+        }
+
+        .card-info {
+            background: #f3f4f6;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 25px;
+            border: 1px solid #d4d4d8;
+        }
+
+        .label {
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .value {
+            color: #111827;
+        }
+
+        .btn-area {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .btn-delete {
+            background: #dc2626;
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 10px;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .btn-delete:hover {
+            background: #b91c1c;
+        }
+
+        .btn-cancel {
+            background: #4f46e5;
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-size: 15px;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .btn-cancel:hover {
+            background: #4338ca;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Delete Card</h2>
+
+        <div class="warning-box">
+            ⚠️ <strong>Warning:</strong> You are about to permanently delete this card from your wallet.
+            This action cannot be undone.
+        </div>
+
+        <div class="card-info">
+            <p><span class="label">Card Holder: </span> <span class="value">{{ card.card_holder }}</span></p>
+            <p><span class="label">Masked Number: </span> <span class="value">{{ card.masked_number }}</span></p>
+            <p><span class="label">Brand: </span> <span class="value">{{ card.brand }}</span></p>
+            <p><span class="label">Expiry: </span> 
+                <span class="value">{{ card.expiry_month }}/{{ card.expiry_year }}</span>
+            </p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="btn-area">
+                <button type="submit" class="btn-delete">Delete</button>
+                <a href="{% url 'card_list' %}" class="btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

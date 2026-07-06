@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<title>Day 5 – UI/UX Cleanup & Enhancements</title>
+
+<style>
+/* ---------- Base Layout ---------- */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f4f6; /* light grey */
+    color: #333;
+    padding: 30px;
+}
+
+/* ---------- Container Card ---------- */
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #fff0f6; /* very light pink */
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ---------- Headings ---------- */
+h1 {
+    color: #9d4edd; /* light purple */
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #7b2cbf; /* darker purple */
+    margin-top: 30px;
+    border-left: 5px solid #e5b8f4; /* light purple accent */
+    padding-left: 10px;
+}
+
+/* ---------- Text ---------- */
+p {
+    line-height: 1.7;
+    margin: 8px 0;
+}
+
+.meta {
+    background: #f8f8fa; /* light grey */
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+/* ---------- Lists ---------- */
+ul {
+    margin-left: 25px;
+    margin-top: 10px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* ---------- Result Box ---------- */
+.result {
+    background: #f3e8ff; /* light purple */
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+/* ---------- Export Button ---------- */
+.button-export {
+    display: inline-block;
+    padding: 12px 26px;
+    background: linear-gradient(135deg, #ffb3d9, #c77dff);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 30px;
+    margin-top: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.button-export:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(157,78,221,0.35);
+}
+
+/* ---------- Footer Spacing ---------- */
+.footer-space {
+    height: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📅 Day 5 – UI/UX Cleanup & Enhancements</h1>
+
+<div class="meta">
+    <p><b>Sender:</b> {{ sender }}</p>
+    <p><b>Recipients:</b> {{ recipients|join:", " }}</p>
+</div>
+
+{% for task in tasks %}
+<h2>{{ task.title }}</h2>
+<ul>
+{% for d in task.details %}
+<li>{{ d }}</li>
+{% endfor %}
+</ul>
+
+<div class="result">
+    💡 <b>Result:</b> {{ task.result }}
+</div>
+{% endfor %}
+
+<h2>📊 Status (மொத்த நிலை)</h2>
+<ul>
+{% for s in status %}
+<li>{{ s }}</li>
+{% endfor %}
+</ul>
+
+<h2>✨ Conclusion</h2>
+<ul>
+{% for c in conclusion %}
+<li>{{ c }}</li>
+{% endfor %}
+</ul>
+
+<a href="{% url 'export_day5_pdf' %}" class="button-export">
+    📄 Export PDF
+</a

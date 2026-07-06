@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Transaction History</title>
+<style>
+    body {
+        font-family: 'Poppins', Arial, sans-serif;
+        background: #f0f0f5;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    .container {
+        width: 95%;
+        max-width: 1300px;
+        margin: 40px auto;
+        background: #fff0f5;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+        text-align: center;
+        color: #800080;
+        margin-bottom: 25px;
+    }
+
+    /* ---------------- FILTER BOX ---------------- */
+    .filter-box {
+        background: #f3e5f5;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+    }
+
+    .filter-box form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: space-between;
+    }
+
+    .filter-box input, .filter-box select {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        flex: 1 1 150px;
+        min-width: 120px;
+        font-size: 14px;
+    }
+
+    .filter-box button {
+        padding: 10px 20px;
+        background: #ab47bc;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .filter-box button:hover {
+        background: #800080;
+    }
+
+    .error-msg {
+        color: red;
+        font-size: 13px;
+        margin-top: 4px;
+    }
+
+    /* ---------------- TABLE ---------------- */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+        font-size: 14px;
+    }
+
+    th {
+        background: #dda0dd;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background: #ffe6f2;
+    }
+
+    .status-success { color: green; font-weight: bold; }
+    .status-failed { color: red; font-weight: bold; }
+    .status-pending { color: orange; font-weight: bold; }
+
+    /* ---------------- PAGINATION ---------------- */
+    .pagination {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .pagination a {
+        padding: 8px 14px;
+        background: #dda0dd;
+        color: white;
+        margin: 3px;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+    .pagination a:hover {
+        background: #800080;
+    }
+
+    .pagination span {
+        padding: 8px 14px;
+        font-weight: bold;
+    }
+
+    /* ---------------- RESPONSIVE ---------------- */
+    @media(max-width: 900px) {
+        .filter-box form {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .filter-box input, .filter-box select {
+            flex: 1 1 100%;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>💳 Transaction History</h2>
+
+    <!-- ================= FILTERS ================= -->
+    <div class="filter-box">
+        <form method="get" id="transactionForm">
+            <div>
+                <input type="date" name="start_date" id="start_date" value="{{ request.GET.start_date }}">
+                <div class="error-msg" id="startError"></div>
+            </div>
+
+            <div>
+                <input type="date" name="end_date" id="end_date" value="{{ request.GET.end_date }}">
+                <div class="error-msg" id="endError"></div>
+            </div>
+
+            <div>
+                <input type="number" name="min_amount" id="min_amount" placeholder="Min Amount" value="{{ request.GET.min_amount }}">
+                <div class="error-msg" id="minError"></div>
+            </div>
+
+            <div>
+                <input type="number" name="max_amount" id="max_amount" placeholder="Max Amount" value="{{ request.GET.max_amount }}">
+                <div class="error-msg" id="maxError"></div>
+            </div>
+
+            <div>
+                <input type="text" name="card" id="card" placeholder="Masked Card (****1234)" value="{{ request.GET.card }}">
+                <div class="error-msg" id="cardError"></div>
+            </div>
+
+            <div>
+                <select name="status">
+                    <option value="">All Status</option>
+                    {% for s in status_choices %}
+                        <option value="{{ s }}" {% if request.GET.status == s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <select name="sort">
+                    <option value="-created_at">Newest</option>
+                    <option value="created_at">Oldest</option>
+                    <option value="amount">Amount ↑</option>
+                    <option value="-amount">Amount ↓</option>
+                </select>
+            </div>
+
+            <div>
+                <button type="submit">🔍 Search</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ================= TABLE ================= -->
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Card</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Fraud</th>
+            <th>Date</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for tx in transactions %}
+        <tr>
+            <td>{{ tx.id }}</td>
+            <td>{{ tx.user.username }}</td>
+            <td>{{ tx.card.masked_number|default:"-" }}</td>
+            <td>₹{{ tx.amount }}</td>
+            <td>
+                {% if tx.status == "SUCCESS" %}
+                    <span class="status-success">SUCCESS</span>
+                {% elif tx.status == "FAILED" %}
+                    <span class="status-failed">FAILED</span>
+                {% else %}
+                    <span class="status-pending">PENDING</span>
+                {% endif %}
+            </td>
+            <td>{{ tx.fraud_status }}</td>
+            <td>{{ tx.created_at|date:"Y-m-d H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">No transactions found</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- ================= PAGINATION ================= -->
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}">⬅ Prev</a>
+        {% endif %}
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Next ➡</a>
+        {% endif %}
+    </div>
+
+</div>
+
+<script>
+document.getElementById('transactionForm').addEventListener('submit', function(e) {
+    let valid = true;
+
+    // Clear previous errors
+    ['startError','endError','minError','maxError','cardError'].forEach(id => document.getElementById(id).innerText = '');
+
+    const start = document.getElementById('start_date').value;
+    const end = document.getElementById('end_date').value;
+    const min = parseFloat(document.getElementById('min_amount').value);
+    const max = parseFloat(document.getElementById('max_amount').value);
+    const card = document.getElementById('card').value;
+
+    // Date validation
+    if(start && end && start > end){
+        document.getElementById('endError').innerText = 'End date must be after start date';
+        valid = false;
+    }
+
+    // Amount validation
+    if(!isNaN(min) && !isNaN(max) && min > max){
+        document.getElementById('maxError').innerText = 'Max amount must be greater than min amount';
+        valid = false;
+    }
+
+    // Masked card format validation
+    if(card && !/^(\*{4}\d{4})$/.test(card)){
+        document.getElementById('cardError').innerText = 'Card must be in format ****1234';
+        valid = false;
+    }
+
+    if(!valid) e.preventDefault();
+});
+</script>
+</body>
+</html>

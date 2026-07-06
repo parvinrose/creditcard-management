@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Make Payment</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3e5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #6a1b9a;
+        }
+
+        label {
+            font-size: 16px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            background: #ba68c8;
+            border: none;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #9c27b0;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Make Payment</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Enter Amount</label>
+        <input type="number" step="0.01" name="amount" required>
+
+        <label>Reason (optional)</label>
+        <input type="text" name="reason">
+
+        <button type="submit">Pay Now</button>
+    </form>
+</div>
+
+</body>
+</html>
